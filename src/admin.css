@@ -1,0 +1,265 @@
+/* Admin Dashboard Styles */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+}
+
+.card-panel {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.admin-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-form-container input, .admin-form-container textarea, .admin-form-container select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background-color: #f1f3f5;
+}
+
+.text-danger {
+  color: #fa5252;
+}
+
+.text-warning {
+  color: #f59f00;
+}
+
+.admin-table th {
+  background-color: var(--bg-color);
+  padding: 12px;
+  font-weight: 600;
+}
+
+.admin-table td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* User Dropdown Profile */
+.user-dropdown-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  width: 200px;
+  display: none;
+  flex-direction: column;
+  overflow: visible; /* changed from hidden to let bridge overflow */
+  z-index: 200;
+  animation: slideUpFade 0.2s ease forwards;
+  margin-top: 10px;
+}
+
+.dropdown-bridge {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: transparent;
+}
+
+.user-dropdown-container:hover .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+  transition: background-color 0.2s;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: #fff5f5;
+  color: var(--primary);
+}
+
+/* Reviews Section inside UserView */
+.reviews-section {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.review-card {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+}
+
+.text-sm {
+  font-size: 14px;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.hero-search-box {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  margin: 24px 0;
+  background: white;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.price-filter {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  outline: none;
+  font-family: inherit;
+  color: var(--text-main);
+  cursor: pointer;
+  border-radius: 6px;
+  flex: 0 1 auto;
+  min-width: 140px;
+  transition: all 0.2s ease;
+}
+
+.price-filter:hover {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.price-filter option {
+  background: var(--surface);
+  color: var(--text-main);
+  padding: 8px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-search-box {
+    flex-direction: column;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    gap: 10px;
+  }
+  .hero-search-box .search-bar {
+    width: 100%;
+    background: white;
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-lg);
+  }
+  .price-filter {
+    width: 100%;
+    background: white;
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+}
+
+/* Auth classes */
+.auth-tabs {
+  margin-top: -10px;
+}
+
+.auth-tabs button {
+  cursor: pointer;
+}
+
+.bg-red-100 { background-color: #ffe3e3; }
+.text-primary { color: var(--primary); }
+.border-primary { border-color: var(--primary); }
+.bg-gray-100 { background-color: #f1f3f5; }
+.text-gray-600 { color: #868e96; }
+.border-transparent { border-color: transparent; }
+.bg-gray-800 { background-color: #343a40; }
+.text-white { color: white; }
+.border-black { border-color: #212529; }
+.rounded-md { border-radius: 6px; }
+
+/* Dashboard UI Utils */
+.w-24 { width: 6rem; }
+.h-24 { height: 6rem; }
+.rounded-full { border-radius: 9999px; }
+.bg-primary { background-color: var(--primary); }
+.border-b-2 { border-bottom-width: 2px; }
+.border-primary { border-color: var(--primary); }
+.pb-2 { padding-bottom: 0.5rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.bg-gray-50 { background-color: #f9fafb; }
+.hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+.bg-red-50 { background-color: #ffe3e3; }
+
+.dark .bg-gray-50 { background-color: var(--border); }
+.dark .hover\:bg-gray-100:hover { background-color: var(--border); }
+.dark .bg-red-50 { background-color: #3b1010; border-color: #ff8787; }
